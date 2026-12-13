@@ -22,6 +22,7 @@ const projects = [
   {
     number: "01",
     name: "Tekniksi",
+    categories: ["web"],
     type: "Inventory Management System",
     description:
       "Aplikasi manajemen inventaris untuk membantu pencatatan barang, riwayat aktivitas, dan alur persetujuan dengan antarmuka yang praktis.",
@@ -33,6 +34,7 @@ const projects = [
   {
     number: "02",
     name: "Network Guardian",
+    categories: ["security", "python"],
     type: "Network Monitoring Tool",
     description:
       "Tool berbasis web untuk membantu pemantauan jaringan dan menyajikan informasi teknis melalui dashboard yang mudah dipahami.",
@@ -44,6 +46,7 @@ const projects = [
   {
     number: "03",
     name: "WiFi Cyber Attack",
+    categories: ["security", "python"],
     type: "Wi-Fi Security & Monitoring Tool",
     description:
       "Project eksperimen keamanan Wi-Fi untuk mempelajari pemindaian jaringan, pemantauan perangkat, dan visualisasi aktivitas keamanan.",
@@ -52,7 +55,108 @@ const projects = [
     preview: "wifi",
     tone: "project-orange",
   },
+{
+  number: "04",
+  name: "Shortiva",
+    categories: ["web"],
+  type: "URL Shortener & QR Code Generator",
+  description:
+    "Platform pemendek URL untuk mengubah link panjang menjadi tautan singkat dengan custom alias, QR Code, dan statistik jumlah klik. Dirancang agar praktis digunakan tanpa perlu registrasi akun.",
+  stack: ["Next.js", "TypeScript", "React", "Vercel"],
+  href: "https://shortiva.vercel.app/",
+  preview: "shortiva",
+  tone: "project-orange",
+},
+  {
+    number: "05",
+    name: "NINETY-S",
+    categories: ["web", "frontend"],
+    type: "E-Commerce Frontend",
+    description: "Toko online bertema streetwear 90-an dengan keranjang, riwayat pesanan di localStorage, dan mode admin.",
+    stack: ["HTML", "CSS", "JavaScript"],
+    href: "https://github.com/BlackCat-443/NINETY-S",
+    demo: "https://blackcat-443.github.io/NINETY-S/",
+    image: "/projects/ninety-s.jpg",
+    tone: "project-blue",
+  },
+  {
+    number: "06",
+    name: "PT Rasa Pulau Indah",
+    categories: ["web", "frontend"],
+    type: "Company Profile",
+    description: "Website perusahaan craft beer: katalog produk, proses produksi, dan formulir kontak.",
+    stack: ["HTML", "CSS", "JavaScript"],
+    href: "https://github.com/BlackCat-443/web",
+    demo: "https://blackcat-443.github.io/web/",
+    image: "/projects/rasa-pulau-indah.jpg",
+    tone: "project-blue",
+  },
+  {
+    number: "07",
+    name: "Scan Web Tool",
+    categories: ["security", "python"],
+    type: "Web Security Tool",
+    description: "Tool pemindaian website untuk analisis keamanan, dengan visualisasi hasil.",
+    stack: ["Python", "Requests", "Matplotlib"],
+    href: "https://github.com/BlackCat-443/scan-web-tool",
+    demo: "",
+    image: "/projects/scan-web-tool.jpg",
+    tone: "project-blue",
+  },
+  {
+    number: "08",
+    name: "Scan Web v2",
+    categories: ["security", "frontend"],
+    type: "Web Security Tool",
+    description: "Versi web dari Scan Web Tool dengan antarmuka yang lebih interaktif.",
+    stack: ["JavaScript", "HTML", "CSS"],
+    href: "https://github.com/BlackCat-443/scan-web-v2HTML",
+    demo: "",
+    image: "/projects/scan-web-v2.jpg",
+    tone: "project-blue",
+  },
+  {
+    number: "09",
+    name: "FileWizard",
+    categories: ["web", "python"],
+    type: "File Converter",
+    description: "Aplikasi konversi dan manajemen file, termasuk PDF, DOCX, dan gambar.",
+    stack: ["Python", "Flask", "HTML/CSS"],
+    href: "https://github.com/BlackCat-443/FileWizard",
+    demo: "",
+    image: "/projects/filewizard.jpg",
+    tone: "project-blue",
+  },
+  {
+    number: "10",
+    name: "FileFlow",
+    categories: ["web", "python"],
+    type: "File Management",
+    description: "Sistem backup file berbasis web: unggah, pratinjau, unduh, dan hapus file.",
+    stack: ["Python", "Flask", "JavaScript"],
+    href: "https://github.com/BlackCat-443/FileFlow",
+    demo: "",
+    image: "/projects/fileflow.jpg",
+    tone: "project-blue",
+  },
 ];
+
+const filters = [
+  ["all", "Semua"],
+  ["web", "Web App"],
+  ["frontend", "Frontend"],
+  ["security", "Security"],
+  ["python", "Python"],
+];
+
+const tools = [
+  ["Editor", "VS Code · PyCharm · Sublime Text"],
+  ["Tools", "Git · Docker · Postman"],
+  ["Database", "MySQL · PostgreSQL · SQLite"],
+  ["DevOps", "GitHub Actions · Netlify · Vercel"],
+];
+
+const EMAIL = "banhcode1@gmail.com";
 
 const skills = [
   {
@@ -114,7 +218,9 @@ function ProjectPreview({ type }: { type: string }) {
             ? "tekniksi.app / dashboard"
             : type === "network"
               ? "network-guardian / router"
-              : "wifi-security / monitor"}
+              : type === "shortiva"
+                ? "shortiva.vercel.app"
+                : "wifi-security / monitor"}
         </span>
 
         <span className="preview-window-icon">⌁</span>
@@ -258,6 +364,23 @@ function ProjectPreview({ type }: { type: string }) {
           </div>
         </div>
       )}
+      {type === "shortiva" && (
+        <div className="preview-short">
+          <b>Shortiva<span>.</span></b>
+          <div className="short-form">
+            <span>https://contoh.com/link-yang-sangat-panjang</span>
+            <em>Pendekkan</em>
+          </div>
+          <div className="short-result">
+            <div className="short-qr" />
+            <div>
+              <small>LINK PENDEK</small>
+              <strong>shortiva.vercel.app/demo</strong>
+              <small>Custom alias · Statistik klik</small>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -266,6 +389,20 @@ export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const closeMenu = () => setMenuOpen(false);
+
+  const [filter, setFilter] = useState("all");
+  const shown = projects.filter(
+    (project) => filter === "all" || project.categories.includes(filter),
+  );
+
+  // Form kontak membuka aplikasi email pengunjung, tanpa server.
+  const sendMail = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const subject = encodeURIComponent(`Pesan dari ${data.get("name")}`);
+    const body = encodeURIComponent(String(data.get("message")));
+    window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+  };
 
   return (
     <main>
@@ -381,14 +518,11 @@ export default function Home() {
           <div className="orbit orbit-one" />
           <div className="orbit orbit-two" />
 
-          <div className="art-center">
-            <span className="art-symbol">
-              B<span>.</span>
-            </span>
-            <span className="art-caption">
-              DEVELOPER / BUILDER
-            </span>
-          </div>
+          <img
+            className="hero-photo"
+            src="/foto.jpg"
+            alt="Bayu Sumantri"
+          />
 
           <div className="floating-tag tag-top">
             <Code2 size={14} /> Clean code
@@ -398,7 +532,7 @@ export default function Home() {
             <Layers3 size={14} /> Thoughtful design
           </div>
 
-          <span className="art-index">01 — 04</span>
+          <span className="art-index">10 PROYEK</span>
         </motion.div>
 
         <a className="scroll-cue" href="#about">
@@ -489,6 +623,15 @@ export default function Home() {
           </motion.div>
         </div>
 
+        <div className="code-window">
+          <div className="code-title">about.py</div>
+          <pre>{`class Developer:
+    name = "Bayu Sumantri"
+    role = "Full-Stack Web Developer"
+    skills = ["TypeScript", "PHP", "Python"]
+    passion = "Web, sistem, dan jaringan"`}</pre>
+        </div>
+
         <div className="about-stats">
           <div>
             <strong>06<span>+</span></strong>
@@ -523,39 +666,55 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="project-list">
-          {projects.map((project) => (
+        <div className="filter-bar" role="group" aria-label="Filter proyek">
+          {filters.map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              className={filter === key ? "filter-btn active" : "filter-btn"}
+              aria-pressed={filter === key}
+              onClick={() => setFilter(key)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        <div className="project-grid">
+          {shown.map((project) => (
             <motion.article
-              className="project-row"
+              className="project-card"
               key={project.number}
               initial="hidden"
               whileInView="show"
               viewport={{ once: true, amount: 0.2 }}
               variants={reveal}
             >
-              <span className="project-number">
-                {project.number}
-              </span>
-
               <div className={`project-visual ${project.tone}`}>
-                <ProjectPreview type={project.preview} />
-
-                <span className="visual-cross">↗</span>
-
+                {project.preview ? (
+                  <ProjectPreview type={project.preview} />
+                ) : (
+                  <img
+                    className="project-photo"
+                    src={project.image}
+                    alt=""
+                    loading="lazy"
+                  />
+                )}
                 <span className="visual-caption">
-                  {project.preview === "wifi"
-                    ? "UI CONCEPT / NOT A LIVE SCREENSHOT"
-                    : "PROJECT INTERFACE PREVIEW"}
+                  {!project.preview
+                    ? project.name === "Scan Web Tool"
+                      ? "GRAFIK / DATA CONTOH"
+                      : "SCREENSHOT"
+                    : project.preview === "wifi" || project.preview === "shortiva"
+                      ? "UI CONCEPT"
+                      : "INTERFACE PREVIEW"}
                 </span>
               </div>
 
               <div className="project-info">
-                <span className="project-type">
-                  {project.type}
-                </span>
-
+                <span className="project-type">{project.type}</span>
                 <h3>{project.name}</h3>
-
                 <p>{project.description}</p>
 
                 <div className="tag-list">
@@ -564,25 +723,18 @@ export default function Home() {
                   ))}
                 </div>
 
-                <a
-                  href={project.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="project-link"
-                >
-                  Lihat repository <ArrowUpRight size={16} />
-                </a>
+                <div className="card-links">
+                  <a href={project.href} target="_blank" rel="noreferrer" className="project-link">
+                    {project.preview === "shortiva" ? "Buka website" : "Repository"}{" "}
+                    <ArrowUpRight size={16} />
+                  </a>
+                  {project.demo && (
+                    <a href={project.demo} target="_blank" rel="noreferrer" className="project-link">
+                      Live demo <ArrowUpRight size={16} />
+                    </a>
+                  )}
+                </div>
               </div>
-
-              <a
-                className="project-arrow"
-                href={project.href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`Buka ${project.name}`}
-              >
-                <ArrowUpRight />
-              </a>
             </motion.article>
           ))}
         </div>
@@ -631,6 +783,15 @@ export default function Home() {
               ))}
             </div>
           </div>
+
+          <dl className="tool-grid">
+            {tools.map(([name, items]) => (
+              <div key={name}>
+                <dt>{name}</dt>
+                <dd>{items}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
@@ -654,14 +815,17 @@ export default function Home() {
             untuk berkembang bersama tim yang tepat.
           </p>
 
-          <a
-            className="button button-lime"
-            href="https://github.com/BlackCat-443"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Mulai percakapan <ArrowUpRight size={18} />
-          </a>
+          <form className="contact-form" onSubmit={sendMail}>
+            <input name="name" aria-label="Nama" placeholder="Nama kamu" required />
+            <textarea name="message" aria-label="Pesan" placeholder="Ceritakan proyeknya" rows={4} required />
+            <button type="submit" className="button button-lime">
+              Tulis email <ArrowUpRight size={18} />
+            </button>
+          </form>
+
+          <p className="contact-mail">
+            atau kirim langsung ke <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          </p>
         </div>
       </section>
 
@@ -698,6 +862,7 @@ export default function Home() {
           </a>
         </div>
       </footer>
+      <a href="#home" className="to-top" aria-label="Kembali ke atas">↑</a>
     </main>
   );
 }
